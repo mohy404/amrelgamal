@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمرو الجمال | كابتن لياقة أونلاين — خطط تمرين وتغذية مظبوطة ليك</title>
+<meta name="description" content="عمرو الجمال (AMR ELGAMAL) — كابتن لياقة أونلاين. خطط تمرين وتغذية مخصصة. عايز خطة تدريب؟ ابعتلي رسالة خاصة على إنستغرام.">
+<meta name="theme-color" content="#080A09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AMR ELGAMAL | عمرو الجمال — Online Fitness Coach">
+<meta property="og:description" content="كابتن لياقة أونلاين. خطط تمرين وتغذية مخصصة. ابدأ رحلتك دلوقتي.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=70">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<script>document.documentElement.classList.add('js','loading')</script>
+<noscript><style>#loader{display:none!important}</style></noscript>
+<style>
+/* =========================================================
+   AMR ELGAMAL — Dark Athletic Luxury
+   1. Tokens  2. Base  3. Layout  4. Components  5. Sections
+   6. Motion  7. Responsive  8. Reduced motion
+   ========================================================= */
+
+/* 1. TOKENS */
+:root{
+  --bg:#080A09; --bg2:#111512; --surface:#171C18;
+  --accent:#C6FF00; --text:#F5F7F2; --muted:#929A91;
+  --line:rgba(245,247,242,.12);
+  --font-ar:'Cairo',system-ui,sans-serif;
+  --font-lat:'Space Grotesk','Cairo',system-ui,sans-serif;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:7rem;
+  --gutter:clamp(1.1rem,5vw,4.5rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --nav-h:72px;
+}
+
+/* 2. BASE */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 10px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ar);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:var(--accent);color:#000}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;top:-60px;inset-inline-start:1rem;z-index:300;background:var(--accent);color:#000;padding:.6rem 1rem;font-weight:800;border-radius:6px}
+.skip:focus{top:1rem}
+
+/* 3. LAYOUT */
+.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--gutter)}
+section{position:relative;padding-block:clamp(4.5rem,10vw,var(--s6))}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--font-lat);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+.title{font-size:clamp(2rem,5.2vw,4.2rem);font-weight:900;line-height:1.2;margin-top:var(--s2)}
+.title em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);font-size:clamp(1rem,1.5vw,1.2rem);max-width:56ch;margin-top:var(--s2)}
+.idx{font-family:var(--font-lat);color:var(--accent);font-weight:700;letter-spacing:.1em}
+
+/* 4. COMPONENTS */
+.btn{--pad:1rem 2rem;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:var(--pad);font-weight:800;font-size:1rem;border-radius:999px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s,background .3s,color .3s;will-change:transform;isolation:isolate}
+.btn-primary{background:var(--accent);color:#050605}
+.btn-primary:hover{box-shadow:0 0 0 6px rgba(198,255,0,.16),0 10px 40px rgba(198,255,0,.28)}
+.btn-ghost{border:1px solid var(--line);background:rgba(8,10,9,.35);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(-5px)}
+
+/* progress + toast + cursor */
+#progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:200;background:transparent;pointer-events:none}
+#progress i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:right center;transform:scaleX(0);box-shadow:0 0 12px var(--accent)}
+.toast{position:fixed;bottom:1.5rem;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 2rem);z-index:250;background:var(--surface);border:1px solid var(--accent);padding:.9rem 1.3rem;border-radius:12px;font-size:.92rem;transform:translateY(140%);transition:transform .5s var(--ease);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.toast.show{transform:translateY(0)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:400;display:none;border-radius:50%}
+.cursor-dot{width:6px;height:6px;background:var(--accent);margin:-3px 0 0 -3px}
+.cursor-ring{width:38px;height:38px;border:1px solid rgba(198,255,0,.55);margin:-19px 0 0 -19px;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+.cursor-ring.hot{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(198,255,0,.1)}
+@media (hover:hover) and (pointer:fine){
+  .has-cursor .cursor-dot,.has-cursor .cursor-ring{display:block}
+}
+
+/* NAV */
+.nav{position:fixed;top:0;inset-inline:0;height:var(--nav-h);z-index:150;display:flex;align-items:center;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(8,10,9,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;flex-direction:column;line-height:1;font-family:var(--font-lat);font-weight:700;letter-spacing:.18em;font-size:1.1rem}
+.logo small{font-family:var(--font-ar);font-size:.7rem;letter-spacing:0;color:var(--accent);margin-top:4px;font-weight:600}
+.nav-links{display:none;gap:2rem;font-size:.95rem;font-weight:600}
+.nav-links a{position:relative;color:var(--muted);transition:color .3s}
+.nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{display:none;--pad:.65rem 1.4rem;font-size:.9rem}
+.burger{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-content:center;gap:5px;z-index:160}
+.burger span{display:block;width:20px;height:2px;background:var(--text);transition:transform .4s var(--ease),opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:140;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:var(--nav-h) var(--gutter) 2rem;clip-path:circle(0% at calc(100% - 44px) 36px);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
+.mmenu.open{clip-path:circle(150% at calc(100% - 44px) 36px);visibility:visible;transition:clip-path .7s var(--ease)}
+.mmenu nav a{display:block;font-size:clamp(2rem,9vw,3rem);font-weight:900;padding:.2rem 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s var(--ease),color .3s}
+.mmenu.open nav a{opacity:1;transform:none}
+.mmenu nav a:nth-child(1){transition-delay:.15s}.mmenu nav a:nth-child(2){transition-delay:.2s}.mmenu nav a:nth-child(3){transition-delay:.25s}.mmenu nav a:nth-child(4){transition-delay:.3s}.mmenu nav a:nth-child(5){transition-delay:.35s}
+.mmenu nav a:hover{color:var(--accent)}
+.mmenu .msoc{display:flex;gap:.8rem;margin-top:2rem}
+.soc-btn{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.soc-btn svg{width:22px;height:22px;fill:currentColor}
+.soc-btn:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+
+/* SOCIAL RAIL (desktop, left) */
+.rail{display:none;position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:120;flex-direction:column;gap:.4rem;padding:.8rem .5rem;background:rgba(17,21,18,.7);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:0;border-radius:0 14px 14px 0}
+.rail a{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;color:var(--muted);transition:.3s}
+.rail svg{width:19px;height:19px;fill:currentColor}
+.rail a:hover{color:#000;background:var(--accent);box-shadow:0 0 22px rgba(198,255,0,.45)}
+.rail a::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-8px,-50%);background:var(--accent);color:#000;font-size:.78rem;font-weight:800;padding:.25rem .7rem;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s var(--ease);font-family:var(--font-lat)}
+.rail a:hover::after,.rail a:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+
+/* 5. SECTIONS */
+/* HERO */
+.hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:-6% 0;z-index:-2;clip-path:inset(0 0 0 0);animation:heroClip 1.6s var(--ease) both;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.12);animation:heroZoom 2.4s var(--ease) both;filter:saturate(.75) contrast(1.1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 4%,rgba(8,10,9,.55) 45%,rgba(8,10,9,.8) 100%),radial-gradient(60% 60% at 25% 45%,transparent,rgba(8,10,9,.55))}
+.hero-grid{position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
+.hero-inner{width:100%;padding-block:calc(var(--nav-h) + 3rem) clamp(5rem,9vw,7rem);position:relative}
+.hero .eyebrow{opacity:0;animation:fadeUp .9s .5s var(--ease) forwards}
+.hero h1{font-size:clamp(2.5rem,8.2vw,7rem);font-weight:900;line-height:1.14;margin-top:1.2rem;max-width:15ch}
+.mask{display:block;overflow:hidden;padding-block:.06em}
+.mask>span{display:block;transform:translateY(115%);animation:maskUp 1.1s var(--ease) forwards}
+.mask:nth-child(1)>span{animation-delay:.6s}
+.mask:nth-child(2)>span{animation-delay:.78s;color:var(--accent);-webkit-text-stroke:0}
+.hero-sub{max-width:46ch;color:#cdd3cb;font-size:clamp(1rem,1.6vw,1.25rem);margin-top:1.6rem;opacity:0;animation:fadeUp 1s 1.15s var(--ease) forwards}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem;opacity:0;animation:fadeUp 1s 1.3s var(--ease) forwards}
+.hero-sig{position:absolute;inset-inline-end:var(--gutter);bottom:clamp(5rem,9vw,7rem);font-family:var(--font-lat);font-weight:700;letter-spacing:.3em;font-size:.75rem;writing-mode:vertical-rl;color:var(--muted);display:none}
+.float-tag{position:absolute;font-family:var(--font-lat);font-size:.7rem;letter-spacing:.2em;padding:.45rem .9rem;border:1px solid rgba(198,255,0,.5);color:var(--accent);border-radius:999px;background:rgba(8,10,9,.5);backdrop-filter:blur(6px);display:none;animation:floaty 6s ease-in-out infinite;opacity:.0}
+.float-tag.t1{top:26%;inset-inline-end:12%;animation-delay:0s;opacity:1}
+.float-tag.t2{top:58%;inset-inline-end:30%;animation-delay:-2s;opacity:1}
+.hero-big{position:absolute;inset-inline-start:-1%;bottom:-3%;z-index:-1;font-family:var(--font-lat);font-weight:700;font-size:clamp(6rem,24vw,22rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(245,247,242,.09);white-space:nowrap;pointer-events:none;direction:ltr;will-change:transform}
+.neon-plus{position:absolute;color:var(--accent);font-family:var(--font-lat);font-size:1.4rem;opacity:.7;animation:spin 14s linear infinite}
+.scroll-ind{position:absolute;bottom:1.6rem;inset-inline-start:50%;transform:translateX(50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;font-family:var(--font-lat);font-size:.62rem;letter-spacing:.3em;color:var(--muted)}
+.scroll-ind i{width:1px;height:54px;background:var(--line);position:relative;overflow:hidden}
+.scroll-ind i::after{content:"";position:absolute;top:-40%;left:0;width:100%;height:40%;background:var(--accent);animation:scrollLine 2s ease-in-out infinite}
+
+/* ABOUT */
+.about-grid{display:grid;gap:3rem;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;background:var(--surface);border-radius:4px;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
+.portrait.in{clip-path:inset(0 0 0 0)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.05);transition:transform 1.4s var(--ease)}
+.portrait:hover img{transform:scale(1.05)}
+.portrait .ph-note{position:absolute;inset-inline:0;bottom:0;padding:1rem 1.2rem;background:linear-gradient(0deg,rgba(8,10,9,.92),transparent);font-size:.78rem;color:var(--muted)}
+.portrait-frame{position:relative}
+.portrait-frame::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--accent);z-index:-1;opacity:.6}
+.portrait-frame .badge{position:absolute;inset-inline-end:-10px;top:8%;writing-mode:vertical-rl;font-family:var(--font-lat);letter-spacing:.3em;font-size:.7rem;background:var(--accent);color:#000;padding:1rem .5rem;font-weight:700}
+.about-name{font-family:var(--font-lat);font-weight:700;font-size:clamp(2.6rem,9vw,6.5rem);line-height:.95;letter-spacing:-.02em;direction:ltr;text-align:right;margin-top:1.2rem}
+.about-name span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.about-ar{font-size:1.3rem;font-weight:800;margin-top:.6rem}
+.about-ar small{display:block;font-family:var(--font-lat);color:var(--accent);font-size:.8rem;letter-spacing:.2em;font-weight:500}
+.bio{font-size:clamp(1.05rem,1.7vw,1.3rem);color:#d6dbd3;margin-top:1.6rem;max-width:52ch}
+.hl{display:grid;gap:.8rem;margin-top:2rem}
+.hl li{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--bg2);border:1px solid var(--line);border-radius:12px;font-weight:700;transition:.4s var(--ease)}
+.hl li:hover{transform:translateX(-8px);border-color:var(--accent)}
+.hl .idx{font-size:.85rem}
+.note-edit{display:block;margin-top:1rem;font-size:.75rem;color:var(--muted);opacity:.8}
+
+/* GOALS */
+.goals{background:var(--bg2)}
+.goals-layout{display:grid;gap:2rem;margin-top:3rem}
+.goal-cards{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.gcard{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;text-align:start;border:1px solid var(--line);background:var(--surface);transition:transform .5s var(--ease),border-color .4s,box-shadow .4s}
+.gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .5s;filter:brightness(.62) saturate(.8)}
+.gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,9,.92),transparent 60%)}
+.gcard:hover img{transform:scale(1.12);filter:brightness(.8) saturate(1)}
+.gcard .gtxt{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:1rem}
+.gcard .gtxt b{display:block;font-family:var(--font-lat);color:var(--accent);font-size:.8rem;letter-spacing:.15em}
+.gcard .gtxt span{display:block;font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:900;line-height:1.3;transition:transform .5s var(--ease)}
+.gcard:hover .gtxt span{transform:translateY(-4px)}
+.gcard::before{content:"";position:absolute;inset:0;z-index:3;border:2px solid var(--accent);border-radius:14px;clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease);pointer-events:none}
+.gcard:hover::before,.gcard[aria-pressed="true"]::before{clip-path:inset(0 0 0 0)}
+.gcard[aria-pressed="true"]{box-shadow:0 0 40px rgba(198,255,0,.22);transform:translateY(-6px)}
+.goal-panel{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(1.5rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:center;min-height:260px;overflow:hidden}
+.goal-panel::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.goal-panel .big{font-family:var(--font-lat);font-size:clamp(4rem,12vw,8rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(198,255,0,.5);font-weight:700}
+.goal-panel h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;margin-top:.4rem}
+.goal-panel p{color:var(--muted);margin-top:.8rem;max-width:44ch}
+.goal-panel .btn{align-self:flex-start;margin-top:1.4rem}
+.swap{animation:swapIn .6s var(--ease)}
+.disclaimer{font-size:.78rem;color:var(--muted);margin-top:1.2rem}
+
+/* PRICING */
+.pricing-head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.pricing-head .lead{margin-inline:auto}
+.plans{display:grid;gap:1.4rem;margin-top:3.5rem;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:2.2rem 1.8rem;background:var(--surface);border-radius:20px;border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s;isolation:isolate}
+.plan::before{content:"";position:absolute;inset:-2px;z-index:-2;border-radius:22px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--accent) 85%,transparent 100%);opacity:0;transition:opacity .5s;animation:borderSpin 5s linear infinite paused}
+.plan::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:19px;background:var(--surface)}
+.plan:hover,.plan:focus-within{transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 50px rgba(198,255,0,.1)}
+.plan:hover::before,.plan:focus-within::before,.plan.feat::before{opacity:1;animation-play-state:running}
+.plan.feat::after{background:linear-gradient(160deg,#1e2619,var(--surface) 60%)}
+.plan .tag{position:absolute;top:1.2rem;inset-inline-start:1.2rem;font-size:.72rem;font-weight:800;background:var(--accent);color:#000;padding:.2rem .8rem;border-radius:999px}
+.plan .pn{font-family:var(--font-lat);color:var(--muted);letter-spacing:.2em;font-size:.8rem}
+.plan h3{font-size:1.7rem;font-weight:900;margin-top:.3rem}
+.plan .price{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;color:var(--accent);margin-block:1.2rem .3rem;text-shadow:0 0 30px rgba(198,255,0,.35);line-height:1.2}
+.plan .price-note{font-size:.72rem;color:var(--muted)}
+.plan .desc{color:var(--muted);margin-top:1rem;min-height:3.4em}
+.plan ul{margin-block:1.4rem 2rem;display:grid;gap:.7rem;flex:1}
+.plan li{display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:.35rem;border-radius:50%;background:radial-gradient(circle,var(--accent) 35%,transparent 38%),transparent;border:1px solid var(--accent)}
+.plan .btn{width:100%}
+.plan:not(.feat) .btn{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.plan:not(.feat) .btn:hover{background:var(--accent);color:#000}
+.plans-note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:2rem}
+
+/* PERSONALIZED */
+.pers{background:var(--bg2);overflow:hidden}
+.pers-grid{display:grid;gap:2.5rem;margin-top:3rem}
+.opts{display:grid;gap:.8rem}
+.opt{position:relative;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border:1px solid var(--line);border-radius:14px;font-size:1.2rem;font-weight:800;text-align:start;transition:.4s var(--ease);overflow:hidden}
+.opt::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease);z-index:-1}
+.opt{isolation:isolate}
+.opt span.n{font-family:var(--font-lat);font-size:.8rem;opacity:.6}
+.opt[aria-selected="true"]{color:#000;border-color:var(--accent);transform:translateX(-12px)}
+.opt[aria-selected="true"]::before{transform:scaleX(1)}
+.opt:not([aria-selected="true"]):hover{border-color:var(--accent)}
+.pers-out{position:relative;border-radius:20px;padding:clamp(1.6rem,4vw,3rem);background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;min-height:300px}
+.pers-out h3{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:900}
+.pers-out h3 em{color:var(--accent);font-style:normal}
+.pers-out p{color:#c8cec6;margin-top:1rem;font-size:1.1rem}
+.pers-out .btn{align-self:flex-start;margin-top:1.6rem}
+
+/* NUTRITION */
+.nut-grid{display:grid;gap:1rem;margin-top:3rem}
+.nimg{position:relative;overflow:hidden;border-radius:16px;background:var(--surface);clip-path:inset(0 0 0 100%);transition:clip-path 1.3s var(--ease)}
+.nimg.in{clip-path:inset(0 0 0 0)}
+.nimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.nimg:hover img{transform:scale(1.08)}
+.nimg.a{aspect-ratio:4/5}
+.nimg.b{aspect-ratio:1/1}
+.nimg.c{aspect-ratio:16/10}
+.nimg figcaption{position:absolute;inset-inline:0;bottom:0;padding:1rem 1.2rem;background:linear-gradient(0deg,rgba(8,10,9,.9),transparent);font-weight:800}
+.nimg figcaption small{display:block;font-family:var(--font-lat);color:var(--accent);letter-spacing:.2em;font-size:.68rem}
+.nut-copy{padding-block:1rem}
+.nut-copy p{font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.9;color:#d6dbd3;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.chips span{padding:.5rem 1.1rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;transition:.3s}
+.chips span:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PHILOSOPHY */
+.phil{min-height:90vh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;background:var(--bg)}
+.phil::before{content:"";position:absolute;inset:-100px;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:70px 70px;animation:gridMove 14s linear infinite;mask-image:radial-gradient(60% 60% at 50% 50%,#000,transparent)}
+.phil h2{font-size:clamp(2.6rem,11vw,9.5rem);font-weight:900;line-height:1.1}
+.phil h2 .mask>span{transition:transform 1.2s var(--ease);animation:none;transform:translateY(115%)}
+.phil h2.in .mask>span{transform:none}
+.phil h2 .mask:nth-child(2)>span{color:var(--accent);transition-delay:.15s}
+.words{display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;justify-content:center;margin-top:3rem;font-size:clamp(1.2rem,2.8vw,2rem);font-weight:900}
+.words span{color:transparent;-webkit-text-stroke:1px var(--text);transition:.4s;cursor:default}
+.words span:hover{color:var(--accent);-webkit-text-stroke-color:var(--accent);transform:translateY(-4px)}
+.ticker{position:absolute;inset-inline:0;bottom:2rem;overflow:hidden;white-space:nowrap;direction:ltr;opacity:.18;font-family:var(--font-lat);font-weight:700;font-size:clamp(2rem,6vw,4.5rem);letter-spacing:.05em}
+.ticker div{display:inline-block;animation:ticker 28s linear infinite}
+
+/* SOCIAL */
+.soc-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:3rem}
+.scard{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:250px;padding:1.8rem;border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),border-color .4s;isolation:isolate}
+.scard::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--accent);inset-inline-start:-110px;bottom:-130px;transform:scale(0);transition:transform .7s var(--ease);z-index:-1}
+.scard:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--accent);color:#000}
+.scard:hover::before{transform:scale(5)}
+.scard .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:rgba(245,247,242,.06);transition:.4s}
+.scard:hover .ico{background:rgba(0,0,0,.14);transform:rotate(-8deg) scale(1.1)}
+.scard .ico svg{width:26px;height:26px;fill:currentColor}
+.scard h3{font-family:var(--font-lat);font-size:1.7rem;font-weight:700;margin-top:1.4rem;direction:ltr;text-align:right}
+.scard .handle{color:var(--muted);direction:ltr;text-align:right;transition:color .3s;word-break:break-all}
+.scard:hover .handle{color:rgba(0,0,0,.7)}
+.scard .follow{display:flex;align-items:center;justify-content:space-between;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--line);font-weight:800}
+.scard:hover .follow{border-color:rgba(0,0,0,.25)}
+.scard .follow svg{width:20px;height:20px;transition:transform .4s var(--ease)}
+.scard:hover .follow svg{transform:translateX(-8px)}
+
+/* FAQ */
+.faq{background:var(--bg2)}
+.faq-grid{display:grid;gap:2.5rem}
+.acc{display:grid;gap:.8rem}
+.acc-item{border:1px solid var(--line);border-radius:14px;background:var(--bg);transition:border-color .4s}
+.acc-item.open{border-color:var(--accent)}
+.acc-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.4rem;font-size:1.1rem;font-weight:800;text-align:start}
+.acc-q .pm{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1px solid var(--accent)}
+.acc-q .pm::before,.acc-q .pm::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--accent);transition:transform .4s var(--ease)}
+.acc-q .pm::after{transform:rotate(90deg)}
+.acc-item.open .pm::after{transform:rotate(0)}
+.acc-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.acc-item.open .acc-a{grid-template-rows:1fr}
+.acc-a>div{overflow:hidden}
+.acc-a p{padding:0 1.4rem 1.3rem;color:var(--muted)}
+
+/* CONTACT */
+.contact{text-align:center;overflow:hidden;isolation:isolate;padding-block:clamp(6rem,14vw,11rem)}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 55% at 50% 50%,rgba(198,255,0,.16),transparent 70%)}
+.contact h2{font-size:clamp(2.4rem,9vw,7.5rem);font-weight:900;line-height:1.15;max-width:14ch;margin-inline:auto}
+.contact h2 em{font-style:normal;color:var(--accent)}
+.contact p{color:#c8cec6;font-size:clamp(1.05rem,1.8vw,1.3rem);max-width:50ch;margin:1.6rem auto 0}
+.contact .hero-cta{justify-content:center;opacity:1;animation:none}
+.contact .note{margin-top:1.4rem;font-size:.82rem;color:var(--muted)}
+
+/* FOOTER */
+.foot{border-top:1px solid var(--line);padding:4rem 0 6rem;background:var(--bg)}
+.foot-grid{display:grid;gap:2.5rem}
+.foot .logo{font-size:1.6rem}
+.foot p{color:var(--muted);margin-top:1rem;font-size:.92rem}
+.foot h4{font-family:var(--font-lat);letter-spacing:.2em;font-size:.75rem;color:var(--accent);margin-bottom:1rem}
+.foot ul{display:grid;gap:.5rem}
+.foot ul a{color:var(--muted);transition:.3s}
+.foot ul a:hover{color:var(--accent);padding-inline-start:6px}
+.foot .msoc{display:flex;gap:.6rem}
+.copy{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+
+/* LOADER */
+html.loading body{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);clip-path:inset(0 0 0 0);transition:clip-path 1s var(--ease);overflow:hidden}
+#loader::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(55% 55% at 50% 50%,#000,transparent);animation:gridMove 8s linear infinite}
+#loader::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,0,.14),transparent 65%);pointer-events:none}
+#loader.is-done{clip-path:inset(0 0 100% 0)}
+.ld-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;transition:opacity .4s,transform .6s var(--ease)}
+#loader.is-done .ld-inner{opacity:0;transform:translateY(-20px)}
+.ld-ring{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.ld-ring svg{position:absolute;inset:0;width:100%;height:100%;animation:ldSpin 1.4s linear infinite}
+.ld-track{fill:none;stroke:rgba(245,247,242,.1);stroke-width:2}
+.ld-arc{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:70 207;filter:drop-shadow(0 0 6px rgba(198,255,0,.7))}
+.ld-mono{font-family:var(--font-lat);font-weight:700;font-size:1.7rem;letter-spacing:.08em;direction:ltr;animation:ldPulse 1.8s ease-in-out infinite}
+.ld-name{font-family:var(--font-lat);font-weight:700;font-size:clamp(1.1rem,3.5vw,1.5rem);letter-spacing:.38em;padding-inline-start:.38em;direction:ltr;margin-top:.8rem}
+.ld-sub{color:var(--muted);font-size:.9rem}
+.ld-bar{width:min(240px,60vw);height:2px;background:var(--line);overflow:hidden;margin-top:.6rem;direction:ltr}
+.ld-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0);box-shadow:0 0 10px var(--accent)}
+.ld-pct{font-family:var(--font-lat);font-size:.78rem;letter-spacing:.2em;color:var(--accent);direction:ltr}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldPulse{0%,100%{opacity:1}50%{opacity:.45}}
+/* hold hero entrance until the loader leaves */
+html.loading .hero-media,html.loading .hero-media img,html.loading .hero .eyebrow,html.loading .hero .mask>span,html.loading .hero-sub,html.loading .hero-cta{animation-play-state:paused}
+
+/* MOCK DATA: gallery + sample session */
+.mock-tag{display:inline-block;font-size:.7rem;font-weight:800;color:#000;background:var(--accent);padding:.15rem .7rem;border-radius:999px;margin-inline-start:.6rem;vertical-align:middle;font-family:var(--font-ar)}
+.mock-banner{position:fixed;bottom:0;inset-inline:0;z-index:130;background:rgba(198,255,0,.95);color:#000;text-align:center;font-size:.78rem;font-weight:800;padding:.35rem 1rem}
+.gal{background:var(--bg2)}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:3rem}
+.gitem{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--surface);aspect-ratio:1/1}
+.gitem.tall{aspect-ratio:3/4}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .5s;filter:brightness(.78)}
+.gitem:hover img{transform:scale(1.1);filter:brightness(1)}
+.gitem figcaption{position:absolute;inset-inline:0;bottom:0;padding:1rem;background:linear-gradient(0deg,rgba(8,10,9,.92),transparent);font-weight:800;font-size:.95rem}
+.gitem figcaption small{display:block;font-family:var(--font-lat);color:var(--accent);letter-spacing:.18em;font-size:.65rem}
+.sess{margin-top:4rem;display:grid;gap:1.5rem}
+.sess-tabs{display:flex;flex-wrap:wrap;gap:.6rem}
+.sess-tabs button{padding:.6rem 1.3rem;border:1px solid var(--line);border-radius:999px;font-weight:800;transition:.3s}
+.sess-tabs button[aria-selected="true"]{background:var(--accent);color:#000;border-color:var(--accent)}
+.sess-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(1.3rem,3vw,2.2rem)}
+.sess-card h3{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:900}
+.sess-card h3 em{font-style:normal;color:var(--accent)}
+.sess-card ol{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:.6rem;counter-reset:ex}
+.sess-card li{counter-increment:ex;display:flex;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;background:var(--surface);border-radius:10px;font-weight:700}
+.sess-card li::before{content:"0" counter(ex);font-family:var(--font-lat);color:var(--accent);margin-inline-end:1rem}
+.sess-card li span:first-of-type{flex:1}
+.sess-card li b{font-family:var(--font-lat);color:var(--muted);direction:ltr;font-weight:500}
+@media (min-width:768px){
+  .gal-grid{grid-template-columns:repeat(4,1fr)}
+  .gitem.wide{grid-column:span 2;aspect-ratio:2/1}
+  .sess{grid-template-columns:1fr 2fr;align-items:start}
+}
+
+/* 6. MOTION */
+@keyframes heroClip{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes heroZoom{from{transform:scale(1.35)}to{transform:scale(1.12)}}
+@keyframes maskUp{to{transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scrollLine{0%{top:-40%}100%{top:110%}}
+@keyframes swapIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes borderSpin{to{--ang:360deg}}
+@keyframes gridMove{to{background-position:70px 70px}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* scroll reveal (only hidden when JS is active) */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* 7. RESPONSIVE */
+@media (min-width:640px){
+  .soc-grid{grid-template-columns:1fr 1fr}
+  .goal-cards{grid-template-columns:repeat(4,1fr)}
+  .nut-grid{grid-template-columns:1fr 1fr}
+  .nimg.a{grid-row:span 2;aspect-ratio:auto}
+  .nimg.b,.nimg.c{aspect-ratio:auto;min-height:260px}
+  .nut-copy{grid-column:1/-1}
+}
+@media (min-width:900px){
+  .nav-links{display:flex}
+  .nav-cta{display:inline-flex}
+  .burger{display:none}
+  .mmenu{display:none}
+  .about-grid{grid-template-columns:5fr 6fr;gap:5rem}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .plan.feat{transform:translateY(-18px)}
+  .plan.feat:hover{transform:translateY(-28px)}
+  .pers-grid{grid-template-columns:1fr 1fr;gap:4rem;align-items:stretch}
+  .faq-grid{grid-template-columns:4fr 7fr;gap:5rem;align-items:start}
+  .faq-head{position:sticky;top:calc(var(--nav-h) + 2rem)}
+  .foot-grid{grid-template-columns:2fr 1fr 1fr}
+  .float-tag,.hero-sig{display:block}
+  .goals-layout{grid-template-columns:1fr}
+}
+@media (min-width:1024px){
+  .rail{display:flex}
+  .soc-grid{grid-template-columns:repeat(4,1fr)}
+  .goals-layout{grid-template-columns:7fr 4fr;align-items:stretch}
+  .goal-cards{grid-template-columns:1fr 1fr}
+  .gcard{aspect-ratio:4/3}
+  .nut-grid{grid-template-columns:5fr 4fr 4fr}
+  .nimg.a{grid-row:span 2}
+  .nut-copy{grid-column:auto;grid-row:1/3;grid-column:3;padding-inline-start:1rem}
+}
+@media (max-width:899px){ .foot{padding-bottom:7rem} }
+
+/* 8. REDUCED MOTION */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .mask>span{transform:none!important}
+  .hero .eyebrow,.hero-sub,.hero-cta{opacity:1!important}
+  .js .rv{opacity:1;transform:none}
+  .portrait,.nimg{clip-path:none!important}
+  .ticker div{animation:none}
+}
+</style>
+</head>
+
+<body>
+<div id="loader" role="status" aria-live="polite" aria-label="جاري التحميل">
+  <div class="ld-inner">
+    <div class="ld-ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ld-track" cx="50" cy="50" r="44"/><circle class="ld-arc" cx="50" cy="50" r="44"/></svg>
+      <span class="ld-mono" aria-hidden="true">AE</span>
+    </div>
+    <div class="ld-name">AMR ELGAMAL</div>
+    <div class="ld-sub">كابتن لياقة أونلاين</div>
+    <div class="ld-bar" aria-hidden="true"><i id="ldBar"></i></div>
+    <div class="ld-pct" aria-hidden="true"><span id="ldPct">0</span>%</div>
+  </div>
+</div>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div id="progress" aria-hidden="true"><i></i></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- SVG ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.3a5.8 5.8 0 1 0 5 5.7V8.6a7.3 7.3 0 0 0 4.3 1.4V6.8A4.3 4.3 0 0 1 16.6 2Z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.3-1.6 1.7-1.6H17V4.1A21 21 0 0 0 14.6 4c-2.5 0-4.2 1.5-4.2 4.3v2.2H7.5v3.3h2.9V22h3.1Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#hero" class="logo" aria-label="AMR ELGAMAL — الرئيسية">AMR ELGAMAL<small>عمرو الجمال</small></a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="#about">عن الكابتن</a>
+      <a href="#goals">الأهداف</a>
+      <a href="#pricing">الباقات</a>
+      <a href="#nutrition">التغذية</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" data-magnetic href="https://www.instagram.com/humam_naz" target="_blank" rel="noopener">تواصل دلوقتي</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mmenu" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="قائمة الجوال">
+    <a href="#about">عن الكابتن</a>
+    <a href="#goals">الأهداف</a>
+    <a href="#pricing">الباقات</a>
+    <a href="#nutrition">التغذية</a>
+    <a href="#faq">الأسئلة</a>
+  </nav>
+  <div class="msoc">
+    <a class="soc-btn" href="https://www.instagram.com/humam_naz" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+    <a class="soc-btn" href="https://www.youtube.com/@humamnasnaz5755" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+    <a class="soc-btn" href="https://www.tiktok.com/@humam_naz.0" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+    <a class="soc-btn" href="https://www.facebook.com/profile.php?id=61576843884704" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+  </div>
+</div>
+
+<!-- SOCIAL RAIL (desktop) -->
+<aside class="rail" aria-label="روابط التواصل الاجتماعي">
+  <a href="https://www.instagram.com/humam_naz" target="_blank" rel="noopener" data-tip="Instagram" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+  <a href="https://www.youtube.com/@humamnasnaz5755" target="_blank" rel="noopener" data-tip="YouTube" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+  <a href="https://www.tiktok.com/@humam_naz.0" target="_blank" rel="noopener" data-tip="TikTok" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+  <a href="https://www.facebook.com/profile.php?id=61576843884704" target="_blank" rel="noopener" data-tip="Facebook" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+</aside>
+
+<main id="main">
+
+<!-- 03 HERO -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero-media" id="heroMedia">
+    <!-- EDITABLE: replace with a real photo of the coach / your own gym photo -->
+    <img data-fallback src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=70" width="1800" height="1200" alt="رياضي يتدرب في صالة رياضية مظلمة" fetchpriority="high">
+  </div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-big" id="heroBig" aria-hidden="true">AMR ELGAMAL</div>
+  <span class="float-tag t1" aria-hidden="true" data-depth="18">+ PERFORMANCE</span>
+  <span class="float-tag t2" aria-hidden="true" data-depth="-24">+ DISCIPLINE</span>
+  <span class="neon-plus" style="top:22%;inset-inline-start:8%" aria-hidden="true">+</span>
+  <span class="neon-plus" style="top:70%;inset-inline-start:46%;animation-direction:reverse" aria-hidden="true">+</span>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">ONLINE FITNESS COACH</span>
+    <h1 id="hero-title">
+      <span class="mask"><span>مش مجرد تمرين...</span></span>
+      <span class="mask"><span>دي بداية نسخة أقوى منك.</span></span>
+    </h1>
+    <p class="hero-sub">خطط تمرين وتغذية متظبطة على هدفك، تساعدك تبني جسمك وتطوّر لياقتك وتلتزم بهدفك.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" data-magnetic href="https://www.instagram.com/humam_naz" target="_blank" rel="noopener">ابدأ رحلتك دلوقتي <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="#pricing">شوف الباقات</a>
+    </div>
+  </div>
+  <div class="hero-sig" aria-hidden="true">AMR ELGAMAL — ONLINE COACH</div>
+  <div class="scroll-ind" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<!-- 04 ABOUT -->
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="portrait-frame rv">
+      <figure class="portrait" style="margin:0">
+        <!-- EDITABLE: replace src with the actual coach portrait -->
+        <img data-fallback loading="lazy" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=70" width="900" height="1125" alt="صورة تعبيرية — يمكن استبدالها بصورة الكابتن عمرو">
+        <figcaption class="ph-note">صورة مؤقتة — استبدلها بصورة الكابتن الحقيقية</figcaption>
+      </figure>
+      <span class="badge" aria-hidden="true">ONLINE COACHING</span>
+    </div>
+    <div>
+      <span class="eyebrow rv">ABOUT / 01</span>
+      <h2 class="title rv" id="about-title" style="--i:1">تعرف على الكابتن <em>عمرو</em></h2>
+      <div class="about-name rv" style="--i:2" aria-hidden="true">AMR<span>ELGAMAL</span></div>
+      <p class="about-ar rv" style="--i:3">عمرو الجمال<small>ONLINE FITNESS COACH</small></p>
+      <!-- EDITABLE BIO -->
+      <p class="bio rv" id="bioText" style="--i:4">أنا عمرو الجمال، كابتن لياقة أونلاين، هساعدك بخطط تمرين وتغذية مخصصة على قد هدفك، وأمشي معاك في رحلتك لأسلوب حياة أنشط وأكتر التزامًا.</p>
+      <ul class="hl">
+        <li class="rv" style="--i:5"><span class="idx">01</span> خطط تمرين مخصصة.</li>
+        <li class="rv" style="--i:6"><span class="idx">02</span> تنظيم التغذية.</li>
+        <li class="rv" style="--i:7"><span class="idx">03</span> متابعة هدفك والتزامك.</li>
+      </ul>
+      <span class="note-edit">* النص أعلاه صياغة تسويقية مقترحة مبنية على البايو الرسمي — قابلة للتعديل.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 GOALS -->
+<section class="goals" id="goals" aria-labelledby="goals-title">
+  <div class="wrap">
+    <span class="eyebrow rv">GOALS / 02</span>
+    <h2 class="title rv" id="goals-title" style="--i:1">حدد هدفك.. <em>وابدأ رحلتك</em></h2>
+    <div class="goals-layout">
+      <div class="goal-cards" id="goalCards" role="group" aria-label="اختر هدفك"></div>
+      <div class="goal-panel" id="goalPanel" aria-live="polite"></div>
+    </div>
+    <p class="disclaimer">* فئات الأهداف توضيحية فقط وليست نتائج مضمونة.</p>
+  </div>
+</section>
+
+<!-- 06 PRICING -->
+<section id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="pricing-head">
+      <span class="eyebrow rv">PACKAGES / 03</span>
+      <h2 class="title rv" id="pricing-title" style="--i:1">اختار الباقة المناسبة <em>لهدفك</em></h2>
+      <p class="lead rv" style="--i:2">ابدأ بخطوة واضحة.. واختار الخطة اللي تناسب احتياجاتك.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="plans-note">* الباقات والأسعار دي نماذج شكلية قابلة للتعديل ومش عروض رسمية مؤكدة. كلّم الكابتن للتفاصيل.</p>
+  </div>
+</section>
+
+<!-- 07 PERSONALIZED -->
+<section class="pers" id="personal" aria-labelledby="pers-title">
+  <div class="wrap">
+    <span class="eyebrow rv">YOUR GOAL / 04</span>
+    <h2 class="title rv" id="pers-title" style="--i:1">مش كل هدف <em>زَي التاني</em></h2>
+    <div class="pers-grid">
+      <div class="opts" role="tablist" aria-label="اختر هدفك" id="opts"></div>
+      <div class="pers-out" id="persOut" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 NUTRITION -->
+<section id="nutrition" aria-labelledby="nut-title">
+  <div class="wrap">
+    <span class="eyebrow rv">NUTRITION / 05</span>
+    <h2 class="title rv" id="nut-title" style="--i:1">التغذية جزء <em>من المعادلة</em></h2>
+    <div class="nut-grid">
+      <figure class="nimg a" style="margin:0">
+        <img data-fallback loading="lazy" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=70" width="900" height="1125" alt="وجبة صحية متوازنة">
+        <figcaption><small>BALANCED MEALS</small>وجبات متوازنة</figcaption>
+      </figure>
+      <figure class="nimg b" style="margin:0">
+        <img data-fallback loading="lazy" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=70" width="800" height="800" alt="مصادر البروتين والخضار">
+        <figcaption><small>PROTEIN</small>مصادر البروتين</figcaption>
+      </figure>
+      <figure class="nimg c" style="margin:0">
+        <img data-fallback loading="lazy" src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=1000&q=70" width="1000" height="625" alt="خضروات طازجة وتحضير طعام صحي">
+        <figcaption><small>VEGETABLES</small>خضروات وتحضير صحي</figcaption>
+      </figure>
+      <div class="nut-copy">
+        <p class="rv">التدريب والتغذية بيكملوا بعض.. وخطة التغذية المناسبة بتساعدك تنظم اختياراتك بما يتماشى مع هدفك.</p>
+        <div class="chips rv" style="--i:2"><span>وجبات متوازنة</span><span>مصادر بروتين</span><span>خضروات</span><span>تحضير صحي</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCK: GALLERY + SAMPLE SESSION (rendered from CONFIG.gallery / CONFIG.session; hidden when CONFIG.mock = false) -->
+<section class="gal" id="gallery" aria-labelledby="gal-title" hidden>
+  <div class="wrap">
+    <span class="eyebrow rv">GALLERY / 05B</span>
+    <h2 class="title rv" id="gal-title" style="--i:1">أجواء التدريب <em>والأسلوب</em><span class="mock-tag">نموذج</span></h2>
+    <p class="lead rv" style="--i:2">صور وتفاصيل تجريبية لعرض شكل الموقع فقط — استبدلها بمحتوى الكابتن الحقيقي.</p>
+    <div class="gal-grid" id="galGrid"></div>
+    <div class="sess">
+      <div>
+        <h3 style="font-size:1.5rem;font-weight:900">نموذج جلسة تدريب<span class="mock-tag">توضيحي</span></h3>
+        <p class="lead" style="margin-top:.8rem">مثال شكلي لطريقة عرض الجلسات. ليس خطة فعلية ولا توصية طبية.</p>
+        <div class="sess-tabs" id="sessTabs" role="tablist" aria-label="أيام الجلسة النموذجية" style="margin-top:1.4rem"></div>
+      </div>
+      <div class="sess-card" id="sessCard" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 PHILOSOPHY -->
+<section class="phil" id="philosophy" aria-labelledby="phil-title">
+  <div class="wrap">
+    <h2 id="phil-title" data-mask>
+      <span class="mask"><span>الاستمرارية</span></span>
+      <span class="mask"><span>تصنع الفرق.</span></span>
+    </h2>
+    <div class="words rv" style="--i:3"><span>الالتزام.</span><span>التدرج.</span><span>التنظيم.</span><span>الاستمرار.</span></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div>CONSISTENCY — DISCIPLINE — PROGRESS — CONSISTENCY — DISCIPLINE — PROGRESS — CONSISTENCY — DISCIPLINE — PROGRESS — CONSISTENCY — DISCIPLINE — PROGRESS —&nbsp;</div></div>
+</section>
+
+<!-- 10 SOCIAL -->
+<section id="social" aria-labelledby="soc-title">
+  <div class="wrap">
+    <span class="eyebrow rv">FOLLOW / 06</span>
+    <h2 class="title rv" id="soc-title" style="--i:1">تابع عمرو على <em>السوشيال ميديا</em></h2>
+    <div class="soc-grid">
+      <a class="scard rv" style="--i:1" href="https://www.instagram.com/humam_naz" target="_blank" rel="noopener">
+        <span class="ico"><svg><use href="#i-ig"/></svg></span>
+        <div><h3>Instagram</h3><div class="handle" data-handle="instagram">@humam_naz</div></div>
+        <span class="follow">تابع دلوقتي <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="scard rv" style="--i:2" href="https://www.youtube.com/@humamnasnaz5755" target="_blank" rel="noopener">
+        <span class="ico"><svg><use href="#i-yt"/></svg></span>
+        <div><h3>YouTube</h3><div class="handle" data-handle="youtube">humamnasnaz5755</div></div>
+        <span class="follow">اشترك دلوقتي <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="scard rv" style="--i:3" href="https://www.tiktok.com/@humam_naz.0" target="_blank" rel="noopener">
+        <span class="ico"><svg><use href="#i-tt"/></svg></span>
+        <div><h3>TikTok</h3><div class="handle" data-handle="tiktok">@humam_naz.0</div></div>
+        <span class="follow">تابع دلوقتي <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="scard rv" style="--i:4" href="https://www.facebook.com/profile.php?id=61576843884704" target="_blank" rel="noopener">
+        <span class="ico"><svg><use href="#i-fb"/></svg></span>
+        <div><h3>Facebook</h3><div class="handle" data-handle="facebook" style="direction:rtl;text-align:right">عمرو الجمال</div></div>
+        <span class="follow">تابع دلوقتي <svg><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <span class="eyebrow rv">FAQ / 07</span>
+      <h2 class="title rv" id="faq-title" style="--i:1">أسئلة بتدور <em>في بالك</em></h2>
+    </div>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<!-- 13 CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <span class="eyebrow rv">CONTACT / 08</span>
+    <h2 id="contact-title" class="rv" style="--i:1;margin-top:1rem">جاهز تبدأ <em>نسختك الأقوى؟</em></h2>
+    <p class="rv" style="--i:2">خطوتك الأولى بتبدأ بقرار.. كلّم الكابتن عمرو واطلب تفاصيل الخطط والباقات.</p>
+    <div class="hero-cta rv" style="--i:3">
+      <a class="btn btn-primary" data-magnetic href="https://www.instagram.com/humam_naz" target="_blank" rel="noopener">تواصل دلوقتي <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="#social">تابع المحتوى</a>
+    </div>
+    <p class="note">التواصل الأساسي من خلال رسايل إنستغرام الخاصة.</p>
+  </div>
+</section>
+</main>
+
+<!-- 14 FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">AMR ELGAMAL<small>عمرو الجمال</small></div>
+        <p>عمرو الجمال — Online Fitness Coach</p>
+      </div>
+      <div>
+        <h4>NAVIGATE</h4>
+        <ul>
+          <li><a href="#about">عن الكابتن</a></li>
+          <li><a href="#goals">الأهداف</a></li>
+          <li><a href="#pricing">الباقات</a></li>
+          <li><a href="#nutrition">التغذية</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>FOLLOW</h4>
+        <div class="msoc">
+          <a class="soc-btn" href="https://www.instagram.com/humam_naz" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a class="soc-btn" href="https://www.youtube.com/@humamnasnaz5755" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+          <a class="soc-btn" href="https://www.tiktok.com/@humam_naz.0" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+          <a class="soc-btn" href="https://www.facebook.com/profile.php?id=61576843884704" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="copy"><span>© AMR ELGAMAL. جميع الحقوق محفوظة.</span><span>Online Coaching</span></div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   AMR ELGAMAL — site script (vanilla JS)
+   ---------------------------------------------------------
+   EDIT HERE: all content that may need updating lives in
+   the CONFIG block below (packages, prices, goals, FAQ).
+   ========================================================= */
+/* ---- SOCIAL ACCOUNTS: replace with amrelgamal's real accounts (links + handles update everywhere) ---- */
+const SOCIAL = {
+  instagram: { url:'https://www.instagram.com/humam_naz', handle:'@humam_naz' },
+  youtube:   { url:'https://www.youtube.com/@humamnasnaz5755', handle:'humamnasnaz5755' },
+  tiktok:    { url:'https://www.tiktok.com/@humam_naz.0', handle:'@humam_naz.0' },
+  facebook:  { url:'https://www.facebook.com/profile.php?id=61576843884704', handle:'عمرو الجمال' }
+};
+const CONFIG = {
+  instagram: SOCIAL.instagram.url,
+
+  /* ---- MOCK DATA SWITCH ----
+     true  = shows sample prices, gallery and sample session (all labelled "نموذج").
+     false = real/placeholder mode: prices show [أضف السعر], gallery + session hidden. */
+  mock: true,
+
+  /* ---- MOCK: sample gallery (replace src/captions with real content) ---- */
+  gallery: [
+    { src:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=70', cap:'تمارين القوة', tag:'STRENGTH', cls:'wide' },
+    { src:'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=700&q=70', cap:'الإحماء', tag:'WARM-UP', cls:'tall' },
+    { src:'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=700&q=70', cap:'الأوزان الحرة', tag:'FREE WEIGHTS', cls:'' },
+    { src:'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=700&q=70', cap:'أجواء الصالة', tag:'THE GYM', cls:'' },
+    { src:'https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=700&q=70', cap:'التركيز', tag:'FOCUS', cls:'tall' },
+    { src:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=70', cap:'اللياقة العامة', tag:'CONDITIONING', cls:'wide' }
+  ],
+
+  /* ---- MOCK: sample session layout (illustrative only, not a real plan) ---- */
+  session: [
+    { day:'اليوم 1', focus:'الجزء العلوي', items:[['تمرين دفع','3 × 10'],['تمرين سحب','3 × 10'],['تمرين أكتاف','3 × 12'],['تمرين ذراعين','2 × 12']] },
+    { day:'اليوم 2', focus:'الجزء السفلي', items:[['سكوات','3 × 10'],['تمرين أرجل خلفي','3 × 12'],['تمرين ربلة','3 × 15'],['تمرين جذع','3 × 30 ثانية']] },
+    { day:'اليوم 3', focus:'لياقة عامة', items:[['إحماء','10 دقائق'],['دائرة تمارين','4 جولات'],['كارديو خفيف','15 دقيقة'],['إطالة','8 دقائق']] }
+  ],
+
+  /* ---- PACKAGES: edit names, prices, features freely ----
+     price: leave the placeholder until real prices are confirmed. */
+  packages: [
+    {
+      name: 'الباقة الأساسية',
+      price: '[أضف السعر]', mockPrice: '٥٠٠ ج.م',
+      desc: 'لو عايز بداية منظمة في رحلتك الرياضية.',
+      features: ['خطة تمرين مخصصة.', 'إرشادات تغذية.', 'تفاصيل الاشتراك حسب الاتفاق.'],
+      featured: false
+    },
+    {
+      name: 'الباقة المتقدمة',
+      price: '[أضف السعر]', mockPrice: '٩٠٠ ج.م',
+      desc: 'لو عايز تنظيم أكتر لرحلتك الرياضية.',
+      features: ['خطة تمرين مخصصة.', 'خطة تغذية مخصصة.', 'تفاصيل المتابعة حسب الاتفاق.'],
+      featured: true,
+      tag: 'الأكتر طلبًا؟ (عدّل)'
+    },
+    {
+      name: 'الباقة المميزة',
+      price: '[أضف السعر]', mockPrice: '١٥٠٠ ج.م',
+      desc: 'الاختيار الأشمل حسب احتياجك.',
+      features: ['خطة تمرين مخصصة.', 'خطة تغذية مخصصة.', 'مزايا إضافية بتتحدد مع الكابتن.'],
+      featured: false
+    }
+  ],
+
+  /* ---- GOALS (section 05 cards + section 07 selector) ---- */
+  goals: [
+    { n:'01', title:'بناء العضلات', img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=70',
+      msg:'عايز تبني عضلاتك؟ ابدأ بخطة تمرين مظبوطة وتنظيم للتغذية على قد هدفك.',
+      long:'بناء العضلات محتاج تنظيم في التمرين والتغذية مع بعض. ابعت للكابتن رسالة خاصة وشوفوا خطتك هتتظبط إزاي.' },
+    { n:'02', title:'خسارة الدهون', img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=70',
+      msg:'عايز تخسّ دهون؟ خطة واضحة للتمرين والتغذية هتساعدك تنظم رحلتك.',
+      long:'كل واحد ليه ظروفه وهدفه. كلّم الكابتن واتناقشوا في هدفك وخيارات الخطط المتاحة.' },
+    { n:'03', title:'تحسين اللياقة', img:'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=700&q=70',
+      msg:'عايز ترفع لياقتك؟ ابدأ بخطوات منظمة وبالتدريج.',
+      long:'التدرج هو أساس تطوير اللياقة. ابعت للكابتن وابدأ بخطة تناسب مستواك.' },
+    { n:'04', title:'بناء روتين صحي', img:'https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=70',
+      msg:'عايز روتين ثابت؟ التنظيم والالتزام هما البداية.',
+      long:'الروتين الصحي بيبدأ بخطوة صغيرة منتظمة. كلّم الكابتن وابدأ رحلتك.' }
+  ],
+
+  /* ---- FAQ: only facts supported by the official bio ---- */
+  faq: [
+    { q:'هو التدريب أونلاين؟', a:'أيوه، الكابتن عمرو كابتن لياقة أونلاين.' },
+    { q:'هي الخطط مخصصة؟', a:'أيوه، الخطط دي خطط تمرين وتغذية مخصصة على حسب هدفك.' },
+    { q:'في خطط تغذية؟', a:'أيوه، الكابتن بيقدم خطط تغذية مخصصة جنب خطط التمرين. للتفاصيل كلّمه مباشرة.' },
+    { q:'أختار الباقة المناسبة إزاي؟', a:'تفاصيل الباقات والأسعار والمتابعة بيحددها الكابتن حسب احتياجك. ابعتله رسالة خاصة وهيساعدك تختار الأنسب.' },
+    { q:'أبدأ مع الكابتن عمرو إزاي؟', a:'ابعت للكابتن عمرو رسالة خاصة على إنستغرام واطلب خطة تدريب.' }
+  ]
+};
+
+/* ---------- helpers ---------- */
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const html = document.documentElement;
+html.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ARROW = '<svg><use href="#i-arrow"/></svg>';
+
+/* ---------- social links/handles come from SOCIAL (single source) ---------- */
+const HOSTS = { 'instagram.com':'instagram', 'youtube.com':'youtube', 'tiktok.com':'tiktok', 'facebook.com':'facebook' };
+$$('a[href]').forEach(a => {
+  try { const k = HOSTS[new URL(a.href).hostname.replace(/^www\./, '')]; if (k) a.href = SOCIAL[k].url; } catch {}
+});
+$$('[data-handle]').forEach(el => { el.textContent = SOCIAL[el.dataset.handle].handle; });
+
+/* ---------- first-load spinner ----------
+   Waits for window load + fonts (min ~0.9s to avoid a flash, hard cap 5s),
+   then lifts away and releases the hero entrance animations. */
+(() => {
+  const ld = $('#loader'); if (!ld) return;
+  const bar = $('#ldBar'), pct = $('#ldPct');
+  const MIN = reduced ? 0 : 900, MAX = 5000, t0 = performance.now();
+  let p = 0, done = false, finished = false;
+  const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once:true }));
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  const minT = new Promise(r => setTimeout(r, MIN));
+  const cap = new Promise(r => setTimeout(r, MAX));
+  Promise.race([Promise.all([loaded, fonts, minT]), cap]).then(() => { done = true; });
+  const finish = () => {
+    if (finished) return; finished = true;
+    ld.classList.add('is-done');
+    html.classList.remove('loading'); html.classList.add('ready');
+    setTimeout(() => ld.remove(), 1100);
+  };
+  const tick = () => {
+    const el = performance.now() - t0;
+    const target = done ? 100 : Math.min(92, 92 * (1 - Math.exp(-el / 900)));
+    p += (target - p) * (done ? .25 : .1);
+    if (done && 100 - p < .5) p = 100;
+    bar.style.transform = `scaleX(${p / 100})`; pct.textContent = Math.round(p);
+    p < 100 ? requestAnimationFrame(tick) : finish();
+  };
+  requestAnimationFrame(tick);
+})();
+
+/* toast + clipboard (Instagram cannot be pre-filled by link, so we copy the message) */
+const toast = $('#toast'); let toastT;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 4200);
+}
+async function copyMsg(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+}
+/* any element with data-msg copies a ready message, then its link opens Instagram */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-msg]');
+  if (!el) return;
+  const ok = await copyMsg(el.dataset.msg);
+  showToast(ok ? 'اتنسخت رسالة جاهزة — الصقها في رسايل إنستغرام الخاصة 👌' : 'افتح رسايل إنستغرام الخاصة وابعت للكابتن عمرو.');
+});
+
+/* image fallback so the layout never looks broken if a remote image fails */
+$$('img[data-fallback]').forEach(img => {
+  img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once:true });
+});
+
+/* ---------- build: goal cards (05) ---------- */
+const goalCards = $('#goalCards'), goalPanel = $('#goalPanel');
+goalCards.innerHTML = CONFIG.goals.map((g, i) => `
+  <button class="gcard rv" style="--i:${i}" type="button" data-i="${i}" aria-pressed="${i===0}">
+    <img data-fallback loading="lazy" src="${g.img}" width="700" height="933" alt="">
+    <span class="gtxt"><b>${g.n}</b><span>${esc(g.title)}</span></span>
+  </button>`).join('');
+function renderGoal(i){
+  const g = CONFIG.goals[i];
+  goalPanel.innerHTML = `
+    <div class="swap">
+      <div class="big">${g.n}</div>
+      <h3>${esc(g.title)}</h3>
+      <p>${esc(g.msg)}</p>
+      <a class="btn btn-primary" data-msg="${esc('أهلاً كابتن عمرو، هدفي: ' + g.title + '. عايز تفاصيل الخطط.')}" href="${CONFIG.instagram}" target="_blank" rel="noopener">ابدأ دلوقتي ${ARROW}</a>
+    </div>`;
+  $$('.gcard', goalCards).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+goalCards.addEventListener('click', e => {
+  const b = e.target.closest('.gcard'); if (b) renderGoal(+b.dataset.i);
+});
+renderGoal(0);
+
+/* ---------- build: pricing (06) ---------- */
+$('#plans').innerHTML = CONFIG.packages.map((p, i) => `
+  <article class="plan rv ${p.featured ? 'feat' : ''}" style="--i:${i}">
+    ${p.featured && p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
+    <span class="pn">PACKAGE 0${i + 1}</span>
+    <h3>${esc(p.name)}</h3>
+    <div class="price">${esc(CONFIG.mock && p.mockPrice ? p.mockPrice : p.price)}</div>
+    <span class="price-note">${CONFIG.mock && p.mockPrice ? 'سعر تجريبي للعرض بس — مش سعر رسمي' : 'السعر بيتحدد مع الكابتن'}</span>
+    <p class="desc">${esc(p.desc)}</p>
+    <ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    <a class="btn btn-primary" data-magnetic data-msg="${esc('أهلاً كابتن عمرو، عايز أستفسر عن ' + p.name + '.')}" href="${CONFIG.instagram}" target="_blank" rel="noopener">اطلب الباقة ${ARROW}</a>
+  </article>`).join('');
+
+/* ---------- build: personalized selector (07) ---------- */
+const opts = $('#opts'), persOut = $('#persOut');
+opts.innerHTML = CONFIG.goals.map((g, i) => `
+  <button class="opt rv" style="--i:${i}" type="button" role="tab" id="opt${i}" aria-selected="${i===0}" data-i="${i}" tabindex="${i===0?0:-1}">
+    <span>${esc(g.title)}</span><span class="n">${g.n}</span>
+  </button>`).join('');
+function renderPers(i, focus){
+  const g = CONFIG.goals[i];
+  persOut.setAttribute('aria-labelledby', 'opt' + i);
+  persOut.innerHTML = `
+    <div class="swap">
+      <h3>هدفك: <em>${esc(g.title)}</em></h3>
+      <p>${esc(g.long)}</p>
+      <a class="btn btn-primary" data-msg="${esc('أهلاً كابتن عمرو، هدفي: ' + g.title + '. عايز أطلب خطة تدريب.')}" href="${CONFIG.instagram}" target="_blank" rel="noopener">اطلب خطتك — ${esc(g.title)} ${ARROW}</a>
+    </div>`;
+  $$('.opt', opts).forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+  if (focus) $$('.opt', opts)[i].focus();
+}
+opts.addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) renderPers(+b.dataset.i); });
+opts.addEventListener('keydown', e => {                      /* arrow-key tab navigation (RTL aware) */
+  const cur = +document.activeElement.dataset.i, n = CONFIG.goals.length;
+  if (isNaN(cur)) return;
+  const next = { ArrowLeft: cur + 1, ArrowDown: cur + 1, ArrowRight: cur - 1, ArrowUp: cur - 1 }[e.key];
+  if (next !== undefined) { e.preventDefault(); renderPers((next + n) % n, true); }
+});
+renderPers(0);
+
+/* ---------- build: FAQ (12) ---------- */
+const acc = $('#acc');
+acc.innerHTML = CONFIG.faq.map((f, i) => `
+  <div class="acc-item rv" style="--i:${i}">
+    <h3 style="font-size:inherit"><button class="acc-q" type="button" aria-expanded="false" aria-controls="fa${i}" id="fq${i}"><span>${esc(f.q)}</span><span class="pm" aria-hidden="true"></span></button></h3>
+    <div class="acc-a" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${esc(f.a)}</p></div></div>
+  </div>`).join('');
+acc.addEventListener('click', e => {
+  const q = e.target.closest('.acc-q'); if (!q) return;
+  const item = q.closest('.acc-item'), open = !item.classList.contains('open');
+  $$('.acc-item', acc).forEach(it => { it.classList.remove('open'); $('.acc-q', it).setAttribute('aria-expanded', 'false'); });
+  if (open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+});
+
+/* ---------- MOCK: gallery + sample session + banner ---------- */
+if (CONFIG.mock) {
+  const gal = $('#gallery'); gal.hidden = false;
+  $('#galGrid').innerHTML = CONFIG.gallery.map((g, i) => `
+    <figure class="gitem rv ${g.cls}" style="--i:${i}">
+      <img data-fallback loading="lazy" src="${g.src}" width="900" height="900" alt="${esc(g.cap)} — صورة تجريبية">
+      <figcaption><small>${esc(g.tag)}</small>${esc(g.cap)}</figcaption>
+    </figure>`).join('');
+  const tabs = $('#sessTabs'), card = $('#sessCard');
+  tabs.innerHTML = CONFIG.session.map((s, i) => `<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(s.day)}</button>`).join('');
+  const renderSess = i => {
+    const s = CONFIG.session[i];
+    card.innerHTML = `<div class="swap"><h3>${esc(s.day)} — <em>${esc(s.focus)}</em></h3>
+      <ol>${s.items.map(x => `<li><span>${esc(x[0])}</span><b>${esc(x[1])}</b></li>`).join('')}</ol></div>`;
+    $$('button', tabs).forEach((b, k) => b.setAttribute('aria-selected', k === i));
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) renderSess(+b.dataset.i); });
+  renderSess(0);
+  const ban = document.createElement('div');
+  ban.className = 'mock-banner';
+  ban.textContent = 'وضع البيانات التجريبية شغّال — الأسعار والصور والجلسات أمثلة للعرض بس (CONFIG.mock)';
+  document.body.appendChild(ban);
+}
+
+/* ---------- mobile menu ---------- */
+const burger = $('#burger'), mmenu = $('#mmenu');
+function setMenu(open){
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+  mmenu.classList.toggle('open', open);
+  mmenu.setAttribute('aria-hidden', !open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+mmenu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+matchMedia('(min-width:900px)').addEventListener('change', m => { if (m.matches) setMenu(false); });
+
+/* ---------- scroll reveals (IntersectionObserver) ---------- */
+const io = new IntersectionObserver((entries, o) => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); o.unobserve(en.target); } });
+}, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('.rv, .portrait, .nimg, [data-mask]').forEach(el => io.observe(el));
+
+/* ---------- nav solid + progress + active link (one rAF-throttled scroll handler, reads only) ---------- */
+const nav = $('#nav'), bar = $('#progress i'), heroMedia = $('#heroMedia'), heroBig = $('#heroBig');
+let ticking = false, maxScroll = 1;
+const measure = () => { maxScroll = Math.max(1, html.scrollHeight - innerHeight); };
+measure(); addEventListener('resize', measure); addEventListener('load', measure);
+function onScroll(){
+  const y = scrollY;
+  nav.classList.toggle('solid', y > 40);
+  bar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+  if (!reduced && y < innerHeight * 1.2) {
+    heroMedia.style.transform = `translate3d(0,${y * .18}px,0)`;
+    heroBig.style.transform = `translate3d(${y * -.12}px,0,0)`;
+  }
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+/* active nav link via observer (no scroll math) */
+const links = $$('.nav-links a');
+const secObs = new IntersectionObserver(es => {
+  es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['about','goals','pricing','nutrition','faq'].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
+
+/* ---------- desktop-only effects ---------- */
+if (finePointer && !reduced) {
+  /* hero mouse parallax */
+  const hero = $('#hero'), tags = $$('.float-tag');
+  let mx = 0, my = 0, px = 0, py = 0, raf = null;
+  const loop = () => {
+    px += (mx - px) * .08; py += (my - py) * .08;
+    heroMedia.style.setProperty('--mx', px);
+    $('img', heroMedia).style.transform = `scale(1.12) translate3d(${px * -18}px,${py * -12}px,0)`;
+    tags.forEach(t => { const d = +t.dataset.depth || 10; t.style.translate = `${px * d}px ${py * d}px`; });
+    raf = (Math.abs(mx - px) > .001 || Math.abs(my - py) > .001) ? requestAnimationFrame(loop) : null;
+  };
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+    if (!raf) raf = requestAnimationFrame(loop);
+  });
+
+  /* custom cursor */
+  html.classList.add('has-cursor');
+  const dot = $('.cursor-dot'), ring = $('.cursor-ring');
+  let cx = 0, cy = 0, rx = 0, ry = 0, cRaf = null;
+  const cLoop = () => {
+    rx += (cx - rx) * .18; ry += (cy - ry) * .18;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    cRaf = (Math.abs(cx - rx) > .3 || Math.abs(cy - ry) > .3) ? requestAnimationFrame(cLoop) : null;
+  };
+  addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    dot.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+    if (!cRaf) cRaf = requestAnimationFrame(cLoop);
+  }, { passive: true });
+  document.addEventListener('mouseover', e => ring.classList.toggle('hot', !!e.target.closest('a,button')));
+
+  /* magnetic CTAs (movement capped at 10px) */
+  const LIMIT = 10;
+  $$('[data-magnetic]').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - .5) * 2 * LIMIT;
+      const dy = ((e.clientY - r.top) / r.height - .5) * 2 * LIMIT;
+      el.style.transform = `translate(${dx}px,${dy}px)`;
+    });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+}
+
+</script>
+</body>
+</html>
