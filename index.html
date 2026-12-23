@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mommas’ Harbourview Restaurant</title>
 <meta name="claude:search" content="A one-page demo website for Mommas’ Harbourview Restaurant in Popua, Nuku’alofa, Tonga, with an animated island sunset, a sample menu, illustrations, sample guest feedback, contact details and social links.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef6f3;--card:#fff;--ink:#17363d;--sea:#14606b;--coral:#f2a283;--sand:#f8dcae;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e252b;--card:#17343b;--ink:#e6f2ef;--sea:#8fd0cb;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0e252b;--card:#17343b;--ink:#e6f2ef;--sea:#8fd0cb;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font:17px/1.7 'Nunito Sans',system-ui,sans-serif}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.15}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15}
 h2{font-size:clamp(2rem,5vw,3rem);color:var(--sea);margin-bottom:1.5rem;text-align:center}
 #load{position:fixed;inset:0;z-index:99;background:#12454f;display:grid;place-content:center;animation:hide .6s 1.4s forwards}
 @keyframes hide{to{opacity:0;visibility:hidden}}
@@ -46,11 +47,47 @@ blockquote{background:var(--card);padding:1.5rem;border-radius:18px;border-botto
 .social svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 footer{margin-top:5rem;background:#12454f;color:#fff;text-align:center;padding:3rem 56px}
 footer a{color:var(--sand)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#load{display:none}}
+
+/* loader */
+#load{animation:hide .7s 2.8s forwards;text-align:center;justify-items:center;gap:1.2rem;color:#f8dcae;font:1.5rem Fraunces,Georgia,serif}
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.8rem 6%;background:#0f3d46;color:#fff}
+.bar a{color:#fff;text-decoration:none;margin-left:1.2rem}
+.bar a:hover{color:var(--sand)}
+.bar strong{font-family:Fraunces,Georgia,serif;font-size:1.2rem;font-weight:400}
+header{min-height:88vh;background:linear-gradient(#274c69,#7c6f8c 30%,#e99a7c 55%,#f8dcae 75%);color:#fff;text-align:left}
+.copy{padding:9vh max(70px,8%);max-width:760px;text-shadow:0 2px 14px #0005;animation:in 1s 3s both}
+.copy p{font-size:1.25rem}
+.btn{background:#f8dcae;color:#0f3d46;text-shadow:none}
+@keyframes in{from{opacity:0;transform:translateY(25px)}}
+/* story */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:center}
+.story h2{text-align:left}
+.photo{aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:var(--img,linear-gradient(#f2a283,#f8dcae 55%,#2a7f88 56%,#0f3d46)) center/cover}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;padding:0;list-style:none}
+.facts li{border:1px solid var(--sea);border-radius:30px;padding:.3rem 1rem}
+/* menu tabs, CSS only */
+.tabs{text-align:center}
+.tabs input{position:absolute;opacity:0}
+.tabs label{display:inline-block;padding:.5rem 1.4rem;margin:.2rem;border-radius:30px;border:1px solid var(--sea);cursor:pointer}
+.tabs input:checked+label{background:#14606b;color:#fff}
+.tabs input:focus-visible+label{outline:3px solid var(--coral)}
+.list{display:none;text-align:left;background:var(--card);padding:2rem;margin-top:1.5rem;border-radius:16px;columns:2 300px;column-gap:3rem}
+#t1:checked~.l1,#t2:checked~.l2,#t3:checked~.l3{display:block;animation:in .5s}
+.item{break-inside:avoid;margin-bottom:1.4rem}
+.item h3{display:flex;align-items:baseline;gap:.5rem}
+.item h3 i{flex:1;border-bottom:2px dotted var(--coral)}
+.item h3 span{color:var(--sea)}
+.cta{margin-top:5rem;text-align:center;background:var(--sand);color:#17363d;padding:4rem 56px}
+.cta h2{color:#0f3d46}
+.cta .btn{background:#0f3d46;color:#fff}
+footer{margin-top:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#load{animation:hide .1s 2.8s forwards!important}.copy{animation:none}}
 </style>
 </head>
 <body>
-<div id="load" role="status" aria-label="Loading"><i></i></div>
+<div id="load" role="status" aria-label="Loading"><i></i>Mommas’ Harbourview</div>
+<div class="bar"><strong>Mommas’ Harbourview</strong><span><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#visit">Contact</a></span></div>
 <nav class="social" aria-label="Social media">
 <a style="background:#1877f2" aria-label="Facebook" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61555414870100"><svg viewBox="0 0 24 24"><path d="M15 4h-2a3 3 0 0 0-3 3v14M7 12h7"/></svg></a>
 <a style="background:#1f9d55" aria-label="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/67624456"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5zM9 8c0 4 3 7 7 7l-1-2-2 .5-2-2 .5-2-1-2z"/></svg></a>
@@ -58,8 +95,8 @@ footer a{color:var(--sand)}
 </nav>
 <header>
 <div class="copy">
-<h1>Mommas’ Harbourview</h1>
-<p>Home away from home, by the water in Nuku’alofa.</p>
+<h1>Home away from home</h1>
+<p>Island cooking and harbour breezes in Popua, Nuku’alofa.</p>
 <a class="btn" href="#menu">See the menu</a><a class="btn" href="#visit">Visit us</a>
 </div>
 <svg class="scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -71,16 +108,18 @@ footer a{color:var(--sand)}
 </svg>
 </header>
 <main>
-<section class="about"><h2>Come as you are, eat like family</h2><p>Sit down inside, enjoy the breeze at our outdoor tables, or take your meal away. You’ll find us in Popua, Nuku’alofa.</p></section>
-<section id="menu"><h2>From our kitchen</h2>
-<div class="grid">
-<article class="dish"><b>🐟</b><h3>’Ota ika</h3><p>Fresh fish in lime and coconut cream.</p><span>T$18</span></article>
-<article class="dish"><b>🥥</b><h3>Lū pulu</h3><p>Beef and coconut cream baked in taro leaves.</p><span>T$22</span></article>
-<article class="dish"><b>🦞</b><h3>Grilled lobster</h3><p>Garlic butter, lemon and island greens.</p><span>T$55</span></article>
-<article class="dish"><b>🍟</b><h3>Fish and chips</h3><p>Crisp battered catch with house sauce.</p><span>T$20</span></article>
-<article class="dish"><b>🍗</b><h3>Island chicken</h3><p>Char-grilled, served with root crops.</p><span>T$19</span></article>
-<article class="dish"><b>🍉</b><h3>’Otai</h3><p>Chilled watermelon and coconut drink.</p><span>T$8</span></article>
-</div><p class="note">Sample menu and prices for this demo.</p></section>
+<section class="story" id="story"><div><h2>Pull up a chair, you’re family here</h2>
+<p>Some places feed you. We’d like to look after you too. Come for a slow lunch, stay while the light turns gold over the water, and leave feeling like you’ve been home.</p>
+<ul class="facts"><li>Dine in</li><li>Outdoor seating</li><li>Takeaway</li></ul></div>
+<div class="photo" role="img" aria-label="Harbour view"></div></section>
+<section id="menu" class="tabs"><h2>From Momma’s kitchen</h2>
+<input type="radio" name="m" id="t1" checked><label for="t1">From the sea</label>
+<input type="radio" name="m" id="t2"><label for="t2">Island favourites</label>
+<input type="radio" name="m" id="t3"><label for="t3">Drinks</label>
+<div class="list l1"><div class="item"><h3>’Ota ika<i></i><span>T$18</span></h3><p>Fresh fish, lime and coconut cream.</p></div><div class="item"><h3>Grilled lobster<i></i><span>T$55</span></h3><p>Garlic butter, lemon and island greens.</p></div><div class="item"><h3>Fish and chips<i></i><span>T$20</span></h3><p>Crisp battered catch with house sauce.</p></div><div class="item"><h3>Coconut prawns<i></i><span>T$28</span></h3><p>Golden prawns with a sweet chilli dip.</p></div></div>
+<div class="list l2"><div class="item"><h3>Lū pulu<i></i><span>T$22</span></h3><p>Beef and coconut cream baked in taro leaves.</p></div><div class="item"><h3>Island chicken<i></i><span>T$19</span></h3><p>Char-grilled, served with root crops.</p></div><div class="item"><h3>Lū sipi<i></i><span>T$23</span></h3><p>Slow-baked lamb in taro leaves.</p></div><div class="item"><h3>Root crop plate<i></i><span>T$10</span></h3><p>Taro, cassava and sweet potato.</p></div></div>
+<div class="list l3"><div class="item"><h3>’Otai<i></i><span>T$8</span></h3><p>Chilled watermelon and coconut.</p></div><div class="item"><h3>Fresh coconut<i></i><span>T$5</span></h3><p>Straight from the shell.</p></div><div class="item"><h3>Fruit juice<i></i><span>T$7</span></h3><p>Made with what’s in season.</p></div><div class="item"><h3>Coffee<i></i><span>T$6</span></h3><p>Hot and freshly poured.</p></div></div>
+<p class="note">Sample menu and prices for this demo.</p></section>
 <section><h2>A taste of the view</h2>
 <div class="grid pics">
 <svg viewBox="0 0 300 220" role="img" aria-label="Sunset over the harbour"><path fill="#f8c9a0" d="M0 0h300v220H0z"/><circle cx="150" cy="130" r="50" fill="#fff0c2"/><path fill="#2a7f88" d="M0 130h300v90H0z"/><path stroke="#fff0c2" stroke-width="6" d="M110 150h80M125 170h50M138 190h24"/></svg>
@@ -94,6 +133,7 @@ footer a{color:var(--sand)}
 <blockquote>“Generous plates and a lovely breeze outside.”<br><b>Sample guest 3</b></blockquote>
 </div><p class="note">Sample feedback for layout only. On Facebook: 100% recommend (5 reviews).</p></section>
 </main>
+<div class="cta"><h2>Save a table by the water</h2><p>Call us or send an email, and ask about today’s catch and opening hours.</p><a class="btn" href="tel:+67624456">Call +676 24-456</a><a class="btn" href="mailto:mommasharbourview@gmail.com?subject=Table%20booking">Email a booking</a></div>
 <footer id="visit"><h2 style="color:#f8dcae">Visit us</h2>
 <p>Popua, Nuku’alofa, Tonga<br><a href="tel:+67624456">+676 24-456</a><br><a href="mailto:mommasharbourview@gmail.com">mommasharbourview@gmail.com</a></p>
 <p class="note">Demo website concept</p></footer>
